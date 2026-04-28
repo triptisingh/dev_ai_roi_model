@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This model turns a headline productivity claim into a business case a CFO or Business Head can interrogate. Instead of saying "AI saves developers time," it makes the assumptions explicit:
+This model turns a headline productivity claim into a business case a Business Head can re-use. Instead of saying "AI saves developers time," it makes the assumptions explicit:
 
 - How many developers are in scope
 - What share of them actually adopt the tool
@@ -10,7 +10,6 @@ This model turns a headline productivity claim into a business case a CFO or Bus
 - What one developer hour is worth on a fully-loaded basis
 - What the annual programme costs
 
-That matters because the first follow-up question in an interview is usually: "What assumptions are doing the work here?"
 
 ## Core logic
 
@@ -36,15 +35,15 @@ A headline number like "100,000 hours saved per week" sounds impressive, but it 
 
 That is why the model includes:
 
-- A full Citi-style reported scenario
+- A full Tier1 bank-style reported scenario
 - A conservative 60% adoption scenario
 - A more cautious 40% adoption floor case
 
-The interview point is simple: even if productivity gains are real, enterprise value depends on uptake. That shows commercial judgment, not just enthusiasm for the tooling.
+The point is simple: even if productivity gains are real, enterprise value depends on uptake. That shows commercial judgment, not just enthusiasm for the tooling.
 
 ## Scenario explanations
 
-### Citi scenario (reported headline, 2025)
+### Tier 1 Bank scenario 
 
 This scenario back-solves the reported `100,000 hours/week` claim across a `30,000` developer population. That lands at roughly `3.3 hours saved per active developer per week`.
 
@@ -88,7 +87,7 @@ This is a good "credible year-one" discussion case because it still shows a stro
 
 ### Conservative scenario B
 
-This is the floor case for a cautious CFO conversation. It assumes both slower adoption and a lower realised productivity gain.
+This is the floor case for a cautious conversation. It assumes both slower adoption and a lower realised productivity gain.
 
 Assumptions:
 
@@ -107,17 +106,9 @@ Output:
 
 This is useful because it shows the investment can still clear a high internal hurdle even under restrained assumptions.
 
-## How to talk about it in interview
-
-Three points usually land well:
-
-1. The value is not "AI magic"; it is labour capacity unlocked through adoption and workflow change.
-2. The biggest driver is adoption rate, which means enablement, governance, and team habits matter as much as licence count.
-3. The right way to pressure-test the case is through sensitivity analysis, not a single heroic headline number.
-
 ## Practical caveats
 
-This model values saved time as recoverable engineering capacity. That does not automatically mean hard cash savings in-year. A CFO may reasonably ask whether the benefit appears as:
+This model values saved time as recoverable engineering capacity. That does not automatically mean hard cash savings in-year. Benefits may appears as:
 
 - Faster delivery
 - Lower contractor spend
