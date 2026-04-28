@@ -1,0 +1,137 @@
+{
+  "scenarios": [
+    {
+      "scenario": "Citi scenario (reported headline, 2025)",
+      "assumptions": {
+        "headcount": 30000,
+        "adoption_pct": 1.0,
+        "hrs_saved_pw": 3.3,
+        "cost_per_hr_gbp": 80,
+        "tool_cost_pa_gbp": 15000000,
+        "working_weeks": 50,
+        "notes": "Back-solves the reported 100,000 hours/week into 3.3 hours saved per active developer."
+      },
+      "metrics": {
+        "active_developers": 30000,
+        "hrs_saved_per_week": 99000,
+        "hrs_saved_per_year": 4950000,
+        "capacity_value_pa_gbp": 396000000,
+        "tool_cost_pa_gbp": 15000000,
+        "net_benefit_pa_gbp": 381000000,
+        "roi_multiple": 26.4,
+        "roi_pct": 2540.0,
+        "payback_days": 14,
+        "cost_per_active_dev_pa_gbp": 500
+      },
+      "formatted": {
+        "adoption_rate": "100%",
+        "capacity_value_pa": "GBP 396,000,000",
+        "tool_cost_pa": "GBP 15,000,000",
+        "net_benefit_pa": "GBP 381,000,000",
+        "roi_multiple": "26.4x",
+        "roi_pct": "2540.0%",
+        "payback_days": 14,
+        "cost_per_active_dev_pa": "GBP 500"
+      }
+    },
+    {
+      "scenario": "Conservative scenario A",
+      "assumptions": {
+        "headcount": 30000,
+        "adoption_pct": 0.6,
+        "hrs_saved_pw": 2.0,
+        "cost_per_hr_gbp": 80,
+        "tool_cost_pa_gbp": 15000000,
+        "working_weeks": 50,
+        "notes": "Tests partial rollout and lower productivity gain for year-one adoption."
+      },
+      "metrics": {
+        "active_developers": 18000,
+        "hrs_saved_per_week": 36000,
+        "hrs_saved_per_year": 1800000,
+        "capacity_value_pa_gbp": 144000000,
+        "tool_cost_pa_gbp": 15000000,
+        "net_benefit_pa_gbp": 129000000,
+        "roi_multiple": 9.6,
+        "roi_pct": 860.0,
+        "payback_days": 38,
+        "cost_per_active_dev_pa_gbp": 833
+      },
+      "formatted": {
+        "adoption_rate": "60%",
+        "capacity_value_pa": "GBP 144,000,000",
+        "tool_cost_pa": "GBP 15,000,000",
+        "net_benefit_pa": "GBP 129,000,000",
+        "roi_multiple": "9.6x",
+        "roi_pct": "860.0%",
+        "payback_days": 38,
+        "cost_per_active_dev_pa": "GBP 833"
+      }
+    },
+    {
+      "scenario": "Conservative scenario B",
+      "assumptions": {
+        "headcount": 30000,
+        "adoption_pct": 0.4,
+        "hrs_saved_pw": 1.5,
+        "cost_per_hr_gbp": 80,
+        "tool_cost_pa_gbp": 15000000,
+        "working_weeks": 50,
+        "notes": "Floor case for cautious CFO discussion: slower uptake and modest time savings."
+      },
+      "metrics": {
+        "active_developers": 12000,
+        "hrs_saved_per_week": 18000,
+        "hrs_saved_per_year": 900000,
+        "capacity_value_pa_gbp": 72000000,
+        "tool_cost_pa_gbp": 15000000,
+        "net_benefit_pa_gbp": 57000000,
+        "roi_multiple": 4.8,
+        "roi_pct": 380.0,
+        "payback_days": 76,
+        "cost_per_active_dev_pa_gbp": 1250
+      },
+      "formatted": {
+        "adoption_rate": "40%",
+        "capacity_value_pa": "GBP 72,000,000",
+        "tool_cost_pa": "GBP 15,000,000",
+        "net_benefit_pa": "GBP 57,000,000",
+        "roi_multiple": "4.8x",
+        "roi_pct": "380.0%",
+        "payback_days": 76,
+        "cost_per_active_dev_pa": "GBP 1,250"
+      }
+    }
+  ],
+  "sensitivity_table": [
+    {
+      "adoption_pct": 0.4,
+      "1.5_hrs_pw_gbp": 72000000,
+      "2.0_hrs_pw_gbp": 96000000,
+      "3.0_hrs_pw_gbp": 144000000,
+      "3.3_hrs_pw_gbp": 158400000
+    },
+    {
+      "adoption_pct": 0.6,
+      "1.5_hrs_pw_gbp": 108000000,
+      "2.0_hrs_pw_gbp": 144000000,
+      "3.0_hrs_pw_gbp": 216000000,
+      "3.3_hrs_pw_gbp": 237600000
+    },
+    {
+      "adoption_pct": 0.8,
+      "1.5_hrs_pw_gbp": 144000000,
+      "2.0_hrs_pw_gbp": 192000000,
+      "3.0_hrs_pw_gbp": 288000000,
+      "3.3_hrs_pw_gbp": 316800000
+    },
+    {
+      "adoption_pct": 1.0,
+      "1.5_hrs_pw_gbp": 180000000,
+      "2.0_hrs_pw_gbp": 240000000,
+      "3.0_hrs_pw_gbp": 360000000,
+      "3.3_hrs_pw_gbp": 396000000
+    }
+  ],
+  "key_message": "Adoption rate is the dominant variable: even with only 40% adoption and 1.5 hours saved per week, the model still yields GBP 72m of annual capacity value on a GBP 15m investment."
+}
