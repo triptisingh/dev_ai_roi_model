@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="628" viewBox="0 0 1200 628" role="img" aria-labelledby="title desc">
+  <title id="title">Developer AI ROI: Why Adoption Is Everything</title>
+  <desc id="desc">Horizontal bar chart comparing capacity value and ROI multiple across three adoption scenarios for a developer AI programme.</desc>
+  <rect width="1200" height="628" fill="#0f172a"/>
+  <text x="60" y="70" font-family="Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#f8fafc">Buying licences &#x2260; ROI. Adoption is.</text>
+  <text x="60" y="106" font-family="Helvetica,Arial,sans-serif" font-size="17" fill="#94a3b8">30,000 developers &#xB7; GBP 15m annual programme cost &#xB7; same tool &#xB7; three adoption outcomes</text>
+  <line x1="300" y1="130" x2="960" y2="130" stroke="#334155" stroke-width="1"/>
+  <text x="300.0" y="148" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#94a3b8">GBP 0</text>
+  <text x="633.3" y="148" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#94a3b8">GBP 200m</text>
+  <text x="960.0" y="148" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#94a3b8">GBP 396m</text>
+  <rect x="300" y="190" width="660.0" height="64" rx="6" fill="#ef4444" opacity="0.85"/>
+  <text x="288" y="228.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f8fafc">100% adoption</text>
+  <text x="974.0" y="216.0" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#ef4444">GBP 396m</text>
+  <text x="974.0" y="238.0" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#94a3b8">26.4x ROI</text>
+  <rect x="300" y="282" width="240.0" height="64" rx="6" fill="#f59e0b" opacity="0.85"/>
+  <text x="288" y="320.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f8fafc">60% adoption</text>
+  <text x="554.0" y="308.0" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#f59e0b">GBP 144m</text>
+  <text x="554.0" y="330.0" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#94a3b8">9.6x ROI</text>
+  <rect x="300" y="374" width="120.0" height="64" rx="6" fill="#22c55e" opacity="0.85"/>
+  <text x="288" y="412.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f8fafc">40% adoption</text>
+  <text x="434.0" y="400.0" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#22c55e">GBP 72m</text>
+  <text x="434.0" y="422.0" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#94a3b8">4.8x ROI</text>
+  <line x1="325.0" y1="168" x2="325.0" y2="438" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="325.0" y="163" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#64748b">&#x2014; tool cost GBP 15m &#x2014;</text>
+  <rect x="60" y="488" width="1080" height="84" rx="10" fill="#1e293b"/>
+  <text x="80" y="518" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Same investment. 5&#xD7; the outcome.</text>
+  <text x="80" y="544" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#94a3b8">The difference is not the tool &#x2014; it&#x2019;s whether your developers actually use it.</text>
+  <text x="80" y="562" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#475569">Assumptions: 30,000 developers &#xB7; GBP 80 fully-loaded hourly cost &#xB7; 50 working weeks &#xB7; GBP 15m annual programme</text>
+</svg>

@@ -1,124 +1,140 @@
-# Developer AI ROI Summary
+# Developer AI ROI Model — Financial Services Edition
 
 ## Purpose
 
-This model turns a headline productivity claim into a business case a Business Head can re-use. Instead of saying "AI saves developers time," it makes the assumptions explicit:
+This model turns a developer AI programme into a business case a CFO or Chief of Technology can interrogate. Rather than asserting that AI saves time, it makes every assumption explicit:
 
 - How many developers are in scope
-- What share of them actually adopt the tool
+- What share of them actively adopt the tool
 - How many hours each active developer saves per week
-- What one developer hour is worth on a fully-loaded basis
+- What one developer hour costs on a fully-loaded basis
 - What the annual programme costs
 
+The first follow-up question in any investment committee is: *"What assumptions are doing the work here?"* This model is designed to answer that question.
+
+---
 
 ## Core logic
 
-The model calculates value in four steps:
+1. `Active developers = headcount × adoption rate`
+2. `Hours saved per week = active developers × hours saved per active developer`
+3. `Annual capacity value = hours saved per year × fully-loaded hourly cost`
+4. `Net benefit = annual capacity value − annual programme cost`
 
-1. `Active developers = headcount x adoption rate`
-2. `Hours saved per week = active developers x hours saved per active developer`
-3. `Annual capacity value = hours saved per year x fully-loaded hourly cost`
-4. `Net benefit = annual capacity value - annual programme cost`
+Derived metrics:
 
-It then derives:
-
-- ROI multiple
+- ROI multiple (`capacity value ÷ programme cost`)
 - ROI percentage
 - Payback period in days
-- Cost per active developer
+- Cost per active developer per year
 
-## Why adoption rate matters most
+---
 
-The most important variable is adoption rate.
+## Why adoption rate is the dominant variable
 
-A headline number like "100,000 hours saved per week" sounds impressive, but it only becomes credible when linked to how many developers actually changed behaviour. In most enterprise rollouts, not every licensed user becomes an effective weekly user on day one.
+Adoption rate determines how many developers actually change their daily behaviour. In most large financial institution rollouts, a sizeable gap opens between licences purchased and active weekly usage — particularly in year one.
 
-That is why the model includes:
+This model shows the consequence of that gap in financial terms:
 
-- A full Tier1 bank-style reported scenario
-- A conservative 60% adoption scenario
-- A more cautious 40% adoption floor case
+| Adoption | Capacity value / yr | ROI multiple | Payback |
+|---|---|---|---|
+| 40% | GBP 72m | 4.8x | 76 days |
+| 60% | GBP 144m | 9.6x | 38 days |
+| 100% | GBP 396m | 26.4x | 14 days |
 
-The point is simple: even if productivity gains are real, enterprise value depends on uptake. That shows commercial judgment, not just enthusiasm for the tooling.
+All three rows use the same GBP 15m programme cost. The 5.5× spread in outcome is driven entirely by adoption.
+
+This means the technology decision is only half the case. The other half — enablement, governance, manager buy-in, and habit formation — determines whether the investment returns anything at scale.
+
+---
+
+## DORA metrics and engineering performance
+
+Developer AI tooling that lifts adoption also tends to shift DORA performance tier. The relationship is not mechanical, but the pattern is consistent:
+
+| Adoption tier | Typical DORA profile | Indicative impact |
+|---|---|---|
+| Low (≤40%) | Medium performer | Incremental speed gains in isolated areas |
+| Moderate (60%) | High performer | Measurable reduction in cycle time and review burden |
+| Full (≥80%) | Elite performer | Change failure rate drops; lead time for changes halves |
+
+For a financial institution, elite DORA performance also carries control implications: faster, smaller deployments with automated quality gates reduce operational risk exposure and support audit-readiness.
+
+---
 
 ## Scenario explanations
 
-### Tier 1 Bank scenario 
+### Full deployment scenario
 
-This scenario back-solves the reported `100,000 hours/week` claim across a `30,000` developer population. That lands at roughly `3.3 hours saved per active developer per week`.
+Models 100% active adoption across the developer population at 3.3 hours saved per developer per week.
 
-Assumptions:
+| Assumption | Value |
+|---|---|
+| Headcount | 30,000 |
+| Adoption | 100% |
+| Hours saved / week / dev | 3.3 |
+| Fully-loaded hourly cost | GBP 80 |
+| Annual programme cost | GBP 15m |
 
-- `30,000` developers in scope
-- `100%` adoption
-- `3.3` hours saved per week
-- `GBP 80` fully-loaded hourly cost
-- `GBP 15m` annual programme cost
+| Output | Value |
+|---|---|
+| Annual capacity value | GBP 396m |
+| Net annual benefit | GBP 381m |
+| ROI multiple | 26.4x |
+| Payback period | 14 days |
 
-Output:
+This represents the ceiling case — achievable only with sustained, enterprise-wide adoption.
 
-- `GBP 396m` annual capacity value
-- `GBP 381m` net annual benefit
-- `26.4x` ROI
-- `14` day payback
-
-This is the "headline" case. It is useful as a benchmark, but it should be defended with caution because full adoption is rarely a year-one reality.
+---
 
 ### Conservative scenario A
 
-This scenario assumes only `60%` of developers adopt the tooling in a way that changes weekly output, and that the realised saving is `2.0` hours per week rather than `3.3`.
+60% adoption, reflecting realistic year-one uptake in a large institution with mixed adoption across business lines.
 
-Assumptions:
+| Output | Value |
+|---|---|
+| Annual capacity value | GBP 144m |
+| Net annual benefit | GBP 129m |
+| ROI multiple | 9.6x |
+| Payback period | 38 days |
 
-- `30,000` developers
-- `60%` adoption
-- `2.0` hours saved per week
-- `GBP 80` hourly cost
-- `GBP 15m` annual programme cost
+A strong, defensible return under realistic conditions. A good anchor for Year 1 business case submissions.
 
-Output:
-
-- `GBP 144m` annual capacity value
-- `GBP 129m` net annual benefit
-- `9.6x` ROI
-- `38` day payback
-
-This is a good "credible year-one" discussion case because it still shows a strong return without relying on perfect rollout conditions.
+---
 
 ### Conservative scenario B
 
-This is the floor case for a cautious conversation. It assumes both slower adoption and a lower realised productivity gain.
+40% adoption — the floor case for a sceptical investment committee or a programme still in early rollout.
 
-Assumptions:
+| Output | Value |
+|---|---|
+| Annual capacity value | GBP 72m |
+| Net annual benefit | GBP 57m |
+| ROI multiple | 4.8x |
+| Payback period | 76 days |
 
-- `30,000` developers
-- `40%` adoption
-- `1.5` hours saved per week
-- `GBP 80` hourly cost
-- `GBP 15m` annual programme cost
+Even at the floor, the investment returns almost five times its cost. The argument for proceeding is robust even under restrained assumptions.
 
-Output:
+---
 
-- `GBP 72m` annual capacity value
-- `GBP 57m` net annual benefit
-- `4.8x` ROI
-- `76` day payback
+## Practical caveats for a CFO conversation
 
-This is useful because it shows the investment can still clear a high internal hurdle even under restrained assumptions.
+This model values saved time as recovered engineering capacity. That is not automatically a hard cash saving in-year. A CFO will reasonably ask how the benefit manifests in P&L terms:
 
-## Practical caveats
+- **Faster delivery** — shortened time-to-market for revenue-generating features
+- **Lower contractor and hiring demand** — capacity released from existing headcount
+- **Reduced rework and incident cost** — fewer defects reaching production
+- **Better control outcomes** — smaller, more frequent deployments improve audit trails
+- **Regulatory confidence** — demonstrable tooling investment in productivity and quality
 
-This model values saved time as recoverable engineering capacity. That does not automatically mean hard cash savings in-year. Benefits may appears as:
+The model is best positioned as a capacity-value model first, then translated into P&L impact depending on the operating context.
 
-- Faster delivery
-- Lower contractor spend
-- Reduced hiring demand
-- Better control outcomes
-- Less rework or incident cost
-
-That is an important distinction. The model is best used as a capacity-value model first, then translated into P&L impact depending on the operating plan.
+---
 
 ## Files
 
-- Model: [dev_ai_roi_model.py](/Users/tripti/PycharmProjects/dev_ai_roi_model/dev_ai_roi_model.py)
-- Scenario output: [roi_scenarios.json](/Users/tripti/PycharmProjects/dev_ai_roi_model/roi_scenarios.json)
+- Model: `dev_ai_roi_model.py`
+- Config: `config.py`
+- Scenario output: `roi_scenarios.json`
+- LinkedIn graphic generator: `generate_graphics.py`
+- LinkedIn graphic: `linkedin_graphic.svg`

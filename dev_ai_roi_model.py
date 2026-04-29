@@ -1,8 +1,16 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 import json
+
+from config import (
+    DEFAULT_WORKING_WEEKS,
+    KEY_MESSAGE,
+    OUTPUT_FILE,
+    SENSITIVITY_ADOPTION_RATES,
+    SENSITIVITY_HRS_OPTIONS,
+)
 
 
 @dataclass
@@ -13,7 +21,7 @@ class ROIScenario:
     hrs_saved_pw: float
     cost_per_hr_gbp: float
     tool_cost_pa_gbp: float
-    working_weeks: int = 50
+    working_weeks: int = DEFAULT_WORKING_WEEKS
     notes: str = ""
 
 
@@ -79,13 +87,11 @@ def calculate_roi(scenario: ROIScenario) -> dict[str, Any]:
 
 
 def sensitivity_table(base: ROIScenario) -> list[dict[str, Any]]:
-    adoption_rates = [0.40, 0.60, 0.80, 1.00]
-    hrs_options = [1.5, 2.0, 3.0, 3.3]
     rows: list[dict[str, Any]] = []
 
-    for adoption in adoption_rates:
+    for adoption in SENSITIVITY_ADOPTION_RATES:
         row: dict[str, Any] = {"adoption_pct": adoption}
-        for hrs in hrs_options:
+        for hrs in SENSITIVITY_HRS_OPTIONS:
             annual_value = (
                 base.headcount
                 * adoption
@@ -112,26 +118,26 @@ def print_summary(result: dict[str, Any]) -> None:
 
 
 def print_sensitivity(rows: list[dict[str, Any]]) -> None:
-    hours = [1.5, 2.0, 3.0, 3.3]
     print("\nSensitivity table: annual capacity value")
-    header = f"{'Adoption':>10}" + "".join(f"{f'{hrs}h/wk':>14}" for hrs in hours)
+    header = f"{'Adoption':>10}" + "".join(f"{f'{hrs}h/wk':>14}" for hrs in SENSITIVITY_HRS_OPTIONS)
     print(header)
     for row in rows:
-        line = f"{f'{row['adoption_pct']:.0%}':>10}"
-        for hrs in hours:
+        pct_str = f"{row['adoption_pct']:.0%}"
+        line = f"{pct_str:>10}"
+        for hrs in SENSITIVITY_HRS_OPTIONS:
             line += f"{millions(row[f'{hrs}_hrs_pw_gbp']):>14}"
         print(line)
 
 
 SCENARIOS = [
     ROIScenario(
-        label="Citi scenario (reported headline, 2025)",
+        label="Full deployment scenario",
         headcount=30_000,
         adoption_pct=1.00,
         hrs_saved_pw=3.3,
         cost_per_hr_gbp=80,
         tool_cost_pa_gbp=15_000_000,
-        notes="Back-solves the reported 100,000 hours/week into 3.3 hours saved per active developer.",
+        notes="Models 100% active adoption across the developer population at 3.3 hours saved per developer per week.",
     ),
     ROIScenario(
         label="Conservative scenario A",
@@ -171,16 +177,13 @@ def main() -> None:
     output = {
         "scenarios": results,
         "sensitivity_table": sensitivity,
-        "key_message": (
-            "Adoption rate is the dominant variable: even with only 40% adoption and 1.5 hours "
-            "saved per week, the model still yields GBP 72m of annual capacity value on a GBP 15m investment."
-        ),
+        "key_message": KEY_MESSAGE,
     }
 
-    with open("roi_scenarios.json", "w", encoding="utf-8") as handle:
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as handle:
         json.dump(output, handle, indent=2)
 
-    print("\nSaved scenario output to roi_scenarios.json")
+    print(f"\nSaved scenario output to {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

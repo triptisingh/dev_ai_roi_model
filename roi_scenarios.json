@@ -1,7 +1,7 @@
 {
   "scenarios": [
     {
-      "scenario": "Citi scenario (reported headline, 2025)",
+      "scenario": "Full deployment scenario",
       "assumptions": {
         "headcount": 30000,
         "adoption_pct": 1.0,
@@ -9,7 +9,7 @@
         "cost_per_hr_gbp": 80,
         "tool_cost_pa_gbp": 15000000,
         "working_weeks": 50,
-        "notes": "Back-solves the reported 100,000 hours/week into 3.3 hours saved per active developer."
+        "notes": "Models 100% active adoption across the developer population at 3.3 hours saved per developer per week."
       },
       "metrics": {
         "active_developers": 30000,
